@@ -1,156 +1,36 @@
+# FinControl
 
-# 💰 FinControl — Controle Financeiro Pessoal
+Controle financeiro pessoal em Python. Registre receitas e despesas, filtre lançamentos por período e acompanhe no painel quanto entrou, quanto saiu e quais categorias concentraram os gastos.
 
-Aplicação web full stack para gerenciamento de finanças pessoais, desenvolvida com Python, FastAPI, SQLite, HTML, CSS e JavaScript.
+O painel usa Chart.js para mostrar a evolução mensal. A lista de transações permite pesquisar por descrição, tipo ou categoria e exportar os dados em CSV.
 
-O FinControl permite registrar receitas e despesas, acompanhar o saldo financeiro, visualizar gráficos interativos e exportar transações para análise no Excel.
+## Como executar
 
-## 🚀 Funcionalidades
+Com Python e Git instalados, abra um terminal e execute:
 
-- Cadastro de receitas e despesas
-- Edição de transações em uma janela interativa
-- Exclusão de transações
-- Organização por categorias
-- Dashboard com receitas, despesas e saldo
-- Gráficos interativos com Chart.js
-- Evolução financeira mensal
-- Filtros por período
-- Pesquisa por descrição, tipo e categoria
-- Exportação de transações para CSV
-- Armazenamento local em banco de dados SQLite
-- Interface responsiva
-
-## 🛠️ Tecnologias utilizadas
-
-### Backend
-- Python
-- FastAPI
-- SQLite
-- Uvicorn
-
-### Frontend
-- HTML5
-- CSS3
-- JavaScript
-- Chart.js
-
-### Ferramentas
-- Visual Studio Code
-- Git
-- GitHub
-
-## 📁 Estrutura do projeto
-
-```text
-FinControl/
-├── frontend/
-│   ├── index.html
-│   ├── style.css
-│   └── script.js
-├── database.py
-├── main.py
-├── requirements.txt
-├── .gitignore
-└── README.md
-```
-
-O banco de dados local e o ambiente virtual não são enviados ao repositório.
-
-## ⚙️ Como executar o projeto
-
-### 1. Clonar o repositório
-
-```bash
+```sh
 git clone https://github.com/pedroaugustods7-cmyk/fincontrol-python.git
 cd fincontrol-python
-```
-
-### 2. Criar o ambiente virtual
-
-```bash
 python -m venv .venv
 ```
 
-### 3. Ativar o ambiente virtual
+Ative o ambiente virtual com `.\\.venv\\Scripts\\Activate.ps1` no PowerShell ou `source .venv/bin/activate` no Linux e macOS. Em seguida:
 
-No Windows (PowerShell):
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-### 4. Instalar as dependências
-
-```bash
+```sh
 python -m pip install -r requirements.txt
-```
-
-### 5. Iniciar o servidor
-
-```bash
 python -m uvicorn main:app --reload --port 8001
 ```
 
-O backend estará disponível em:
+Com o servidor em execução, abra `frontend/index.html` no navegador. O JavaScript consulta a API local na porta 8001, e as transações ficam armazenadas em SQLite. Os endpoints podem ser explorados na [documentação interativa](http://127.0.0.1:8001/docs).
 
-http://127.0.0.1:8001
+## API
 
-Documentação interativa da API:
+| Operação | Método e rota |
+| --- | --- |
+| Listar ou registrar transações | `GET /transacoes` · `POST /transacoes` |
+| Editar ou excluir um lançamento | `PUT /transacoes/{transacao_id}` · `DELETE /transacoes/{transacao_id}` |
+| Consultar o saldo | `GET /saldo` |
 
-http://127.0.0.1:8001/docs
+## Tecnologias
 
-### 6. Abrir o frontend
-
-Abra o arquivo `frontend/index.html` no navegador.
-
-Mantenha o servidor FastAPI em execução enquanto utiliza a aplicação.
-
-## 📊 Dashboard
-
-O dashboard apresenta:
-
-- Total de receitas do período selecionado
-- Total de despesas do período
-- Saldo financeiro
-- Comparação entre receitas e despesas
-- Distribuição de despesas por categoria
-- Evolução financeira ao longo dos meses
-
-## 🔌 API REST
-
-| Método | Endpoint | Descrição |
-|---|---|---|
-| GET | /transacoes | Lista as transações |
-| POST | /transacoes | Cadastra uma transação |
-| PUT | /transacoes/{id} | Atualiza uma transação |
-| DELETE | /transacoes/{id} | Exclui uma transação |
-| GET | /saldo | Consulta o saldo financeiro |
-
-## 🔒 Armazenamento
-
-Os dados são armazenados localmente em SQLite.
-
-O arquivo do banco de dados não é incluído no GitHub para evitar a publicação de informações financeiras pessoais.
-
-## 🎯 Objetivo
-
-Este projeto foi desenvolvido para praticar conceitos de desenvolvimento full stack, incluindo:
-
-- Criação de APIs REST
-- Operações CRUD
-- Integração entre frontend e backend
-- Persistência de dados
-- Manipulação de dados com JavaScript
-- Visualização de informações financeiras
-- Organização de projetos com Git e GitHub
-
-## 🔮 Próximas melhorias
-
-- Autenticação de usuários
-- Exportação de relatórios em PDF
-- Publicação da aplicação na web
-- Melhorias na experiência do usuário
-
----
-
-Desenvolvido como projeto de estudo e portfólio em desenvolvimento full stack.
+Python, FastAPI, Pydantic e SQLite no backend. HTML, CSS e JavaScript na interface, com Chart.js para os gráficos.
