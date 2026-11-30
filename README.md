@@ -61,11 +61,9 @@ O banco de dados local e o ambiente virtual não são enviados ao repositório.
 ### 1. Clonar o repositório
 
 ```bash
-git clone https://github.com/SEU-USUARIO/fincontrol-python.git
+git clone https://github.com/pedroaugustods7-cmyk/fincontrol-python.git
 cd fincontrol-python
 ```
-
-Substitua `SEU-USUARIO` pelo seu usuário do GitHub.
 
 ### 2. Criar o ambiente virtual
 
